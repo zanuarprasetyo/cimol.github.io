@@ -7,7 +7,7 @@ const PRICE_PER_PORTION = 5000;
 
 // Nomor WhatsApp penjual.
 // Format internasional: 62 + nomor tanpa angka 0 di depan.
-const SELLER_WHATSAPP = "6287626327362";
+const SELLER_WHATSAPP = "6285236752423";
 
 // Daftar menu. Nama file gambar disimpan di folder assets.
 const products = [
