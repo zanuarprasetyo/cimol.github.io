@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pesan Cimol Gaul, Cireng Ayam Suwir, Tahu Kres, Cibay, dan Makaroni Gaul. Semua Rp5.000 per porsi.">
+  <title>Cimol Gaul - Cireng Isi | Jajanan Enak Harga Bersahabat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="Cimol Gaul - Beranda">
+      <span class="brand-icon">🍡</span>
+      <span>Cimol Gaul<br><small>Cireng Isi</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#keranjang">Keranjang <span class="cart-count" id="cart-count">0</span></a>
+    </nav>
+    <a class="header-order" href="#menu">Pesan Sekarang</a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow">JAJANAN ENAK • HARGA BERSAHABAT</p>
+        <h1>Cimol Gaul<br><span>Cireng Isi</span></h1>
+        <p class="hero-description">Cemilan gurih dan nikmat, cocok menemani waktu santaimu.</p>
+        <a class="primary-button" href="#menu">Lihat Menu <span>→</span></a>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="assets/gerobak.jpg" alt="Gerobak roda tiga Cimol Gaul dan Cireng Isi"
+             onerror="this.src='assets/gerobak-placeholder.svg'">
+        <div class="photo-caption">Jajanan favorit, dibuat dengan rasa yang nikmat!</div>
+      </div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">PILIHAN FAVORIT</p>
+        <h2>Menu <span>Hari Ini</span></h2>
+        <p>Pilih camilan kesukaanmu, lalu masukkan ke keranjang.</p>
+      </div>
+      <div class="menu-grid" id="menu-grid">
+        <!-- Kartu menu dibuat otomatis oleh JavaScript dari daftar produk. -->
+      </div>
+    </section>
+
+    <section class="cart-section section-wrap" id="keranjang">
+      <div class="section-heading">
+        <p class="eyebrow">PESANAN KAMU</p>
+        <h2>Keranjang <span>Belanja</span></h2>
+        <p>Periksa kembali jumlah dan pesanan sebelum checkout.</p>
+      </div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items">
+          <div class="empty-cart">
+            <span class="empty-icon">🛒</span>
+            <h3>Keranjang masih kosong</h3>
+            <p>Yuk, pilih makanan favoritmu terlebih dahulu.</p>
+            <a class="outline-button" href="#menu">Lihat Menu</a>
+          </div>
+        </div>
+        <aside class="cart-summary">
+          <h3>Ringkasan Pesanan</h3>
+          <div class="summary-line"><span>Total porsi</span><strong id="total-quantity">0</strong></div>
+          <div class="summary-line total-line"><span>Total pembayaran</span><strong id="total-price">Rp0</strong></div>
+          <button class="checkout-button" id="checkout-button" type="button" disabled>
+            Checkout via WhatsApp <span>→</span>
+          </button>
+          <p class="checkout-note">Pesanan akan dibuka di WhatsApp penjual untuk kamu kirim.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">🍡 Cimol Gaul – Cireng Isi</div>
+    <p>Jajanan enak, harga bersahabat.</p>
+    <p class="copyright">© <span id="year"></span> Cimol Gaul. Semua hak dilindungi.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
