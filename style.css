@@ -682,211 +682,541 @@ button { font: inherit; }
 }
 
 
-/* =================================
-   POPUP NAMA CUSTOMER
-================================= */
 
+/* =========================================
+   POPUP CUSTOMER - CIMOL GAUL
+   DESAIN MASKOT PENJUAL
+========================================= */
+
+/* Menyembunyikan popup */
 .customer-modal[hidden] {
-  display: none !important;
+    display: none !important;
 }
 
+/* Latar belakang popup */
 .customer-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.65);
-
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: rgba(35, 20, 17, 0.68);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    animation: modalFadeIn 0.3s ease;
 }
 
+/* Kotak utama popup */
 .customer-modal-content {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-
-  padding: 35px 28px;
-  background: #ffffff;
-  border-radius: 22px;
-
-  text-align: center;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
-
-  animation: popupAppear 0.3s ease;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 850px;
+    min-height: 510px;
+    overflow: hidden;
+    border-radius: 25px;
+    background: #fffdf8;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.28);
+    animation: modalSlideIn 0.4s ease;
 }
 
-@keyframes popupAppear {
-  from {
-    opacity: 0;
-    transform: translateY(25px) scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
+/* Tombol close */
 .close-modal {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-
-  border: none;
-  background: transparent;
-  color: #80665e;
-
-  font-size: 30px;
-  cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #fff1e9;
+    color: #a93b2c;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.25s ease;
 }
 
-.customer-modal-icon {
-  width: 65px;
-  height: 65px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin: 0 auto 18px;
-  border-radius: 50%;
-
-  background: #fff0e7;
-  font-size: 30px;
+.close-modal:hover {
+    background: #e84b35;
+    color: white;
+    transform: rotate(90deg);
 }
 
-.customer-modal-content h2 {
-  margin: 0 0 12px;
-  color: #3d201b;
-  font-size: 25px;
-  font-weight: 800;
+/* =========================================
+   BAGIAN KIRI - ILUSTRASI
+========================================= */
+
+.popup-illustration {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 510px;
+    padding: 35px 28px 23px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 43%, #ffb36c 0%, #f68a52 48%, #e94c37 100%);
+    color: #fff;
 }
 
-.customer-modal-description {
-  color: #80665e;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 25px;
+/* Label brand */
+.brand-label {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.17);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
 }
 
-#customer-form {
-  text-align: left;
+.brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffe39a;
+    box-shadow: 0 0 10px #ffe39a;
 }
 
-#customer-form label {
-  display: block;
-  margin-bottom: 9px;
-
-  color: #3d201b;
-  font-size: 14px;
-  font-weight: 700;
+/* Area maskot */
+.mascot-area {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
 }
 
-#customer-form label span {
-  color: #d9272e;
+.mascot-svg {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    filter: drop-shadow(0 12px 12px rgba(120, 43, 25, 0.18));
+    animation: mascotFloat 3.5s ease-in-out infinite;
 }
 
-#customer-name {
-  width: 100%;
-  padding: 14px 15px;
-
-  border: 1.5px solid #e5d9d2;
-  border-radius: 10px;
-
-  outline: none;
-  font-size: 15px;
-  color: #3d201b;
-
-  transition: 0.2s ease;
+/* Teks ilustrasi */
+.illustration-copy {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: -5px;
 }
 
-#customer-name:focus {
-  border-color: #d9272e;
-  box-shadow: 0 0 0 3px rgba(217, 39, 46, 0.1);
+.illustration-copy h2 {
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
 }
 
-#customer-name::placeholder {
-  color: #b5aaa4;
+.illustration-copy p {
+    max-width: 290px;
+    margin: 0 auto 14px;
+    color: rgba(255,255,255,0.94);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
+.illustration-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #fff1d6;
+    color: #a83c2b;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Hiasan */
+.illustration-decoration {
+    position: absolute;
+    z-index: 1;
+    color: #ffe39a;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.decoration-one {
+    top: 125px;
+    left: 30px;
+    font-size: 35px;
+}
+
+.decoration-two {
+    top: 210px;
+    right: 27px;
+    font-size: 39px;
+}
+
+.decoration-three {
+    right: 58px;
+    top: 90px;
+    font-size: 22px;
+}
+
+.illustration-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    color: rgba(255,255,255,0.88);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.illustration-bottom span {
+    color: #ffe39a;
+    font-size: 17px;
+}
+
+/* =========================================
+   BAGIAN KANAN - FORM
+========================================= */
+
+.popup-form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 43px 35px;
+    background: #fffdf8;
+}
+
+/* Label atas */
+.form-top-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 19px;
+    color: #e34c38;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.form-label-line {
+    width: 27px;
+    height: 3px;
+    border-radius: 10px;
+    background: #e84b35;
+}
+
+/* Judul form */
+.form-heading h2 {
+    margin: 0 0 12px;
+    color: #30221e;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.form-heading p {
+    margin: 0 0 32px;
+    color: #887d76;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Label input */
+.popup-form-section label {
+    display: block;
+    margin-bottom: 10px;
+    color: #49342d;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.required-star {
+    color: #e84b35;
+}
+
+/* Kotak input */
+.name-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.name-input-wrapper input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 53px;
+    padding: 0 16px 0 47px;
+    outline: none;
+    border: 1.5px solid #eaded3;
+    border-radius: 12px;
+    background: #fff;
+    color: #382a25;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.name-input-wrapper input::placeholder {
+    color: #b7aaa1;
+}
+
+.name-input-wrapper input:focus {
+    border-color: #e84b35;
+    box-shadow: 0 0 0 4px rgba(232, 75, 53, 0.10);
+}
+
+.input-user-icon {
+    position: absolute;
+    left: 17px;
+    z-index: 1;
+    color: #e84b35;
+    font-size: 21px;
+}
+
+/* Pesan error */
 .name-error {
-  display: none;
-  margin-top: 8px;
-  color: #d9272e;
-  font-size: 12px;
+    display: none;
+    margin: 9px 0 0;
+    color: #d93636;
+    font-size: 11px;
 }
 
 .name-error.show {
-  display: block;
+    display: block;
 }
 
+/* Tombol kirim */
 .send-order-button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-
-  border: none;
-  border-radius: 12px;
-
-  background: #d9272e;
-  color: #ffffff;
-
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-
-  transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 25px;
+    padding: 0 19px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ed593e, #d93b2c);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(220, 65, 46, 0.20);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.send-order-button:hover:not(:disabled) {
-  background: #a91620;
-  transform: translateY(-2px);
+.send-order-button:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 23px rgba(220, 65, 46, 0.30);
 }
 
 .send-order-button:disabled {
-  background: #c9c1bd;
-  color: #ffffff;
-  cursor: not-allowed;
-  opacity: 0.7;
+    background: #d9d0ca;
+    color: #928780;
+    box-shadow: none;
+    cursor: not-allowed;
 }
 
-.customer-modal-note {
-  margin-top: 22px;
-  margin-bottom: 0;
-
-  color: #9a8177;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-/* RESPONSIVE POPUP */
-
-@media screen and (max-width: 480px) {
-
-  .customer-modal {
-    padding: 16px;
-  }
-
-  .customer-modal-content {
-    padding: 30px 20px;
-    border-radius: 18px;
-  }
-
-  .customer-modal-content h2 {
+.button-arrow {
     font-size: 22px;
-  }
-
-  .customer-modal-description {
-    font-size: 13px;
-  }
-
+    transition: transform 0.25s ease;
 }
+
+.send-order-button:not(:disabled):hover .button-arrow {
+    transform: translateX(5px);
+}
+
+/* Informasi privasi */
+.popup-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 13px;
+    border: 1px solid #f4e6d6;
+    border-radius: 10px;
+    background: #fff8ed;
+    color: #8c7665;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.info-icon {
+    flex-shrink: 0;
+    color: #e84b35;
+    font-size: 15px;
+}
+
+/* Footer */
+.popup-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid #f0e8e1;
+    color: #a09289;
+    font-size: 10px;
+}
+
+.popup-footer strong {
+    color: #d94834;
+    font-size: 11px;
+}
+
+/* =========================================
+   ANIMASI
+========================================= */
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes mascotFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 760px) {
+    .customer-modal {
+        padding: 18px;
+        overflow-y: auto;
+    }
+
+    .customer-modal-content {
+        max-width: 470px;
+        grid-template-columns: 1fr;
+        margin: auto;
+    }
+
+    .popup-illustration {
+        min-height: 0;
+        padding: 23px 25px 18px;
+    }
+
+    .mascot-svg {
+        max-width: 225px;
+    }
+
+    .illustration-copy h2 {
+        font-size: 23px;
+    }
+
+    .illustration-copy p {
+        margin-bottom: 10px;
+    }
+
+    .illustration-bottom {
+        margin-top: 12px;
+    }
+
+    .popup-form-section {
+        padding: 32px 28px 27px;
+    }
+
+    .form-heading h2 {
+        font-size: 26px;
+    }
+
+    .form-heading p {
+        margin-bottom: 23px;
+    }
+
+    .popup-footer {
+        margin-top: 23px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 420px) {
+    .customer-modal {
+        padding: 12px;
+    }
+
+    .customer-modal-content {
+        border-radius: 19px;
+    }
+
+    .popup-illustration {
+        padding: 20px 18px 15px;
+    }
+
+    .mascot-svg {
+        max-width: 190px;
+    }
+
+    .illustration-copy h2 {
+        font-size: 21px;
+    }
+
+    .illustration-copy p {
+        font-size: 12px;
+    }
+
+    .popup-form-section {
+        padding: 27px 21px 23px;
+    }
+
+    .form-heading h2 {
+        font-size: 24px;
+    }
+
+    .close-modal {
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        font-size: 24px;
+    }
+}
+
 
 
 

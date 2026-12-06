@@ -76,65 +76,182 @@
   </main>
 
 
-<!-- POPUP NAMA CUSTOMER -->
-<div class="customer-modal" id="customer-modal" hidden>
 
+<!-- POPUP CUSTOMER CIMOL GAUL -->
+<div class="customer-modal" id="customer-modal" hidden>
   <div class="customer-modal-content">
 
+    <!-- Tombol tutup -->
     <button
       type="button"
       class="close-modal"
       id="close-modal"
-      aria-label="Tutup popup">
-      &times;
-    </button>
+      aria-label="Tutup popup"
+    >&times;</button>
 
-    <div class="customer-modal-icon">👋</div>
+    <!-- BAGIAN KIRI: ILUSTRASI -->
+    <div class="popup-illustration">
 
-    <h2>Siapa Nama Anda?</h2>
+      <div class="illustration-decoration decoration-one">✦</div>
+      <div class="illustration-decoration decoration-two">✿</div>
+      <div class="illustration-decoration decoration-three">●</div>
 
-    <p class="customer-modal-description">
-      Silakan masukkan nama Anda terlebih dahulu
-      sebelum mengirim pesanan kepada penjual.
-    </p>
+      <div class="brand-label">
+        <span class="brand-dot"></span>
+        CIMOL GAUL
+      </div>
 
-    <form id="customer-form">
+      <div class="mascot-area">
+        <!-- Ilustrasi maskot penjual dan cimol -->
+        <svg class="mascot-svg" viewBox="0 0 360 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi penjual cimol">
+          <!-- Bayangan -->
+          <ellipse cx="180" cy="345" rx="125" ry="15" fill="#A93D29" opacity=".15"/>
 
-      <label for="customer-name">
-        Nama Customer <span>*</span>
-      </label>
+          <!-- Rambut belakang -->
+          <path d="M105 135 Q83 35 180 39 Q278 33 259 146 L250 229 L111 229Z" fill="#39231E"/>
 
-      <input
-        type="text"
-        id="customer-name"
-        placeholder="Masukkan nama Anda..."
-        maxlength="60"
-        autocomplete="name"
-        required>
+          <!-- Badan -->
+          <path d="M91 332 Q96 239 137 219 L180 203 L224 219 Q265 239 270 332Z" fill="#FFF9EF"/>
+          <path d="M137 219 L180 260 L224 219 L243 332 L117 332Z" fill="#E84B35"/>
 
-      <p class="name-error" id="name-error">
-        Nama wajib diisi untuk melanjutkan pesanan.
-      </p>
+          <!-- Leher -->
+          <rect x="158" y="180" width="44" height="55" rx="17" fill="#EFAE83"/>
 
-      <button
-        type="submit"
-        class="send-order-button"
-        id="send-order-button"
-        disabled>
-        Kirim ke Penjual →
-      </button>
+          <!-- Wajah -->
+          <ellipse cx="180" cy="132" rx="69" ry="79" fill="#F4BD94"/>
 
-    </form>
+          <!-- Rambut samping -->
+          <path d="M112 133 Q99 56 164 47 Q234 35 251 99 Q216 72 177 80 Q145 82 112 133Z" fill="#39231E"/>
+          <path d="M113 117 Q90 142 108 196 Q115 215 132 223 L128 147Z" fill="#39231E"/>
+          <path d="M247 113 Q270 150 252 195 Q245 212 229 221 L232 144Z" fill="#39231E"/>
 
-    <p class="customer-modal-note">
-      Pastikan nama Anda sudah benar sebelum melanjutkan
-      ke WhatsApp penjual.
-    </p>
+          <!-- Poni -->
+          <path d="M116 111 Q119 53 177 58 Q228 54 244 105 Q216 89 198 105 Q178 120 159 99 Q143 119 116 111Z" fill="#39231E"/>
 
+          <!-- Mata -->
+          <ellipse cx="154" cy="137" rx="5" ry="7" fill="#39231E"/>
+          <ellipse cx="207" cy="137" rx="5" ry="7" fill="#39231E"/>
+
+          <!-- Pipi -->
+          <ellipse cx="139" cy="157" rx="12" ry="7" fill="#E9897D" opacity=".65"/>
+          <ellipse cx="221" cy="157" rx="12" ry="7" fill="#E9897D" opacity=".65"/>
+
+          <!-- Senyum -->
+          <path d="M165 163 Q180 178 195 163" stroke="#A94D42" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+          <!-- Topi penjual -->
+          <path d="M119 83 Q120 24 180 24 Q240 24 241 83 Q180 66 119 83Z" fill="#FFFDF6"/>
+          <path d="M113 82 Q180 63 247 82 Q253 94 244 100 Q180 81 116 100 Q106 94 113 82Z" fill="#E84B35"/>
+          <text x="180" y="69" text-anchor="middle" font-size="12" font-weight="900" fill="#E84B35">CG</text>
+
+          <!-- Tangan kiri -->
+          <path d="M105 257 Q72 268 70 302" stroke="#F4BD94" stroke-width="19" stroke-linecap="round" fill="none"/>
+          <path d="M70 302 Q56 311 67 323" stroke="#F4BD94" stroke-width="17" stroke-linecap="round" fill="none"/>
+
+          <!-- Tangan kanan -->
+          <path d="M253 257 Q285 267 289 299" stroke="#F4BD94" stroke-width="19" stroke-linecap="round" fill="none"/>
+          <path d="M289 299 Q306 307 299 321" stroke="#F4BD94" stroke-width="17" stroke-linecap="round" fill="none"/>
+
+          <!-- Mangkuk cimol -->
+          <path d="M93 286 Q180 311 267 286 L247 336 Q180 361 113 336Z" fill="#E84B35"/>
+          <path d="M93 286 Q180 310 267 286" stroke="#A93227" stroke-width="7" fill="none"/>
+          <path d="M112 306 Q180 326 248 306" stroke="#FFB15E" stroke-width="5" fill="none"/>
+
+          <!-- Cimol bulat -->
+          <circle cx="126" cy="277" r="19" fill="#F6C77B"/>
+          <circle cx="162" cy="269" r="20" fill="#F9D18B"/>
+          <circle cx="199" cy="270" r="19" fill="#F2BD6D"/>
+          <circle cx="235" cy="277" r="18" fill="#F8D18A"/>
+          <circle cx="145" cy="251" r="17" fill="#F2BD6D"/>
+          <circle cx="181" cy="245" r="19" fill="#F9D18B"/>
+          <circle cx="216" cy="251" r="17" fill="#F6C77B"/>
+
+          <!-- Taburan bumbu -->
+          <circle cx="151" cy="263" r="2.5" fill="#B96B34"/>
+          <circle cx="188" cy="252" r="2.5" fill="#B96B34"/>
+          <circle cx="222" cy="274" r="2.5" fill="#B96B34"/>
+          <circle cx="128" cy="277" r="2.5" fill="#B96B34"/>
+
+          <!-- Dekorasi kecil -->
+          <path d="M45 181 L51 196 L67 202 L51 208 L45 224 L39 208 L23 202 L39 196Z" fill="#FFD477"/>
+          <path d="M305 150 L310 163 L324 168 L310 173 L305 187 L300 173 L286 168 L300 163Z" fill="#FFD477"/>
+        </svg>
+      </div>
+
+      <div class="illustration-copy">
+        <h2>Halo, Sobat Cimol!</h2>
+        <p>Siap menikmati jajanan enak dengan harga bersahabat?</p>
+        <div class="illustration-tag">Harga murah, rasa tidak murahan!</div>
+      </div>
+
+      <div class="illustration-bottom">
+        <span>♡</span> Dibuat dengan penuh rasa
+      </div>
+    </div>
+
+    <!-- BAGIAN KANAN: FORM NAMA -->
+    <div class="popup-form-section">
+
+      <div class="form-top-label">
+        <span class="form-label-line"></span>
+        SEBELUM PESAN
+      </div>
+
+      <div class="form-heading">
+        <h2>Kenalan dulu, yuk!</h2>
+        <p>Masukkan nama kamu agar pesanan bisa kami catat dengan benar.</p>
+      </div>
+
+      <form id="customer-form">
+
+        <label for="customer-name">
+          Nama pelanggan
+          <span class="required-star">*</span>
+        </label>
+
+        <div class="name-input-wrapper">
+          <span class="input-user-icon">♙</span>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Contoh: Zanuar"
+            maxlength="60"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <p class="name-error" id="name-error">
+          Nama wajib diisi untuk melanjutkan pesanan.
+        </p>
+
+        <button
+          type="submit"
+          class="send-order-button"
+          id="send-order-button"
+          disabled
+        >
+          <span>Kirim ke Penjual</span>
+          <span class="button-arrow">→</span>
+        </button>
+
+      </form>
+
+      <div class="popup-info">
+        <span class="info-icon">ⓘ</span>
+        Nama kamu akan dicantumkan pada pesan pesanan WhatsApp.
+      </div>
+
+      <div class="popup-footer">
+        <span>Terima kasih sudah memilih</span>
+        <strong>Cimol Gaul – Mbak Mila</strong>
+      </div>
+
+    </div>
   </div>
-
 </div>
-<!-- AKHIR POPUP NAMA CUSTOMER -->
+<!-- AKHIR POPUP CUSTOMER CIMOL GAUL -->
+
 
 
   <!-- LOKASI UMKM -->
