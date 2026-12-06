@@ -61,16 +61,28 @@ function renderMenu() {
 // ================================
 // 4. MENAMBAHKAN PRODUK KE KERANJANG
 // ================================
+
 function addToCart(productId) {
-  // Jika produk belum ada, mulai dari 0.
+
+  // Memeriksa apakah produk sudah ada di keranjang
   if (!cart[productId]) {
     cart[productId] = 0;
   }
 
-  // Setiap klik menambah 1 porsi.
+  // Menambahkan jumlah produk sebanyak 1 porsi
   cart[productId] += 1;
+
+  // Memperbarui tampilan keranjang
   renderCart();
+
+  // Mengarahkan pelanggan ke bagian keranjang
+  document.getElementById("keranjang").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
 }
+
 
 // Event delegation: mendeteksi tombol tambah pada kartu menu.
 menuGrid.addEventListener("click", function(event) {

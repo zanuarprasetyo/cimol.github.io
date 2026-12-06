@@ -681,5 +681,10 @@ button { font: inherit; }
 
 }
 
+/* Mengatur posisi saat diarahkan ke keranjang */
+#keranjang {
+  scroll-margin-top: 110px;
+}
+
 
 }
