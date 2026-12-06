@@ -421,4 +421,265 @@ button { font: inherit; }
     font-size: 14px;
   }
 
+
+/* =================================
+   POPUP NAMA CUSTOMER
+================================= */
+
+.customer-modal[hidden] {
+  display: none !important;
+}
+
+.customer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Kotak Popup */
+
+.customer-modal-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 420px;
+
+  padding: 35px 28px;
+
+  background: #ffffff;
+
+  border-radius: 22px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+
+  animation: popupAppear 0.3s ease;
+}
+
+/* Animasi Popup */
+
+@keyframes popupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tombol Close */
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+
+  border: none;
+  background: transparent;
+
+  color: #80665e;
+
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Icon Popup */
+
+.customer-modal-icon {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+
+  background: #fff0e7;
+
+  font-size: 30px;
+}
+
+/* Judul */
+
+.customer-modal-content h2 {
+  margin: 0 0 12px;
+
+  color: #3d201b;
+
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* Deskripsi */
+
+.customer-modal-description {
+  color: #80665e;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  margin-bottom: 25px;
+}
+
+/* Form */
+
+#customer-form {
+  text-align: left;
+}
+
+#customer-form label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #3d201b;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#customer-form label span {
+  color: #d9272e;
+}
+
+/* Input Nama */
+
+#customer-name {
+  width: 100%;
+
+  padding: 14px 15px;
+
+  border: 1.5px solid #e5d9d2;
+  border-radius: 10px;
+
+  outline: none;
+
+  font-size: 15px;
+
+  color: #3d201b;
+
+  box-sizing: border-box;
+
+  transition: 0.2s ease;
+}
+
+#customer-name:focus {
+  border-color: #d9272e;
+
+  box-shadow: 0 0 0 3px rgba(217, 39, 46, 0.1);
+}
+
+#customer-name::placeholder {
+  color: #b5aaa4;
+}
+
+/* Pesan Error */
+
+.name-error {
+  display: none;
+
+  margin-top: 8px;
+
+  color: #d9272e;
+
+  font-size: 12px;
+}
+
+/* Tombol Kirim */
+
+.send-order-button {
+  width: 100%;
+
+  margin-top: 22px;
+
+  padding: 15px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #d9272e;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.send-order-button:hover:not(:disabled) {
+  background: #a91620;
+
+  transform: translateY(-2px);
+}
+
+/* Tombol ketika nama kosong */
+
+.send-order-button:disabled {
+  background: #c9c1bd;
+
+  color: #ffffff;
+
+  cursor: not-allowed;
+
+  opacity: 0.7;
+}
+
+/* Catatan bawah */
+
+.customer-modal-note {
+  margin-top: 22px;
+  margin-bottom: 0;
+
+  color: #9a8177;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE HP */
+
+@media screen and (max-width: 480px) {
+
+  .customer-modal {
+    padding: 16px;
+  }
+
+  .customer-modal-content {
+    padding: 30px 20px;
+
+    border-radius: 18px;
+  }
+
+  .customer-modal-content h2 {
+    font-size: 22px;
+  }
+
+  .customer-modal-description {
+    font-size: 13px;
+  }
+
+}
+
+
 }
