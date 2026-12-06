@@ -31,6 +31,14 @@ const totalQuantity = document.getElementById("total-quantity");
 const totalPrice = document.getElementById("total-price");
 const checkoutButton = document.getElementById("checkout-button");
 
+// Mengambil elemen popup nama customer
+const customerModal = document.getElementById("customer-modal");
+const customerForm = document.getElementById("customer-form");
+const customerName = document.getElementById("customer-name");
+const sendOrderButton = document.getElementById("send-order-button");
+const closeModal = document.getElementById("close-modal");
+const nameError = document.getElementById("name-error");
+
 // Mengubah angka menjadi format Rupiah.
 function formatRupiah(number) {
   return new Intl.NumberFormat("id-ID", {
@@ -188,42 +196,148 @@ cartItems.addEventListener("click", function(event) {
   if (removeButton) removeFromCart(removeButton.dataset.remove);
 });
 
+
 // ================================
-// 8. CHECKOUT KE WHATSAPP
+// 8. CHECKOUT DENGAN POPUP NAMA CUSTOMER
 // ================================
-function checkoutWhatsApp() {
+
+// Ketika tombol checkout diklik, tampilkan popup.
+checkoutButton.addEventListener("click", function() {
+
   const summary = getCartSummary();
 
-  // Mencegah checkout jika keranjang kosong.
+  // Mencegah popup muncul jika keranjang kosong.
   if (summary.entries.length === 0) {
     alert("Keranjang masih kosong. Silakan pilih menu terlebih dahulu.");
     return;
   }
 
-  // Membuat daftar pesanan sesuai isi keranjang.
+  // Tampilkan popup nama customer.
+  customerModal.hidden = false;
+
+  // Kosongkan input nama.
+  customerName.value = "";
+
+  // Nonaktifkan tombol kirim.
+  sendOrderButton.disabled = true;
+
+  // Sembunyikan pesan error.
+  nameError.classList.remove("show");
+
+  // Fokus otomatis ke input nama.
+  setTimeout(() => {
+    customerName.focus();
+  }, 100);
+
+});
+
+
+// ================================
+// 9. VALIDASI NAMA CUSTOMER
+// ================================
+
+customerName.addEventListener("input", function() {
+
+  const name = customerName.value.trim();
+
+  // Tombol aktif jika nama tidak kosong.
+  sendOrderButton.disabled = name.length === 0;
+
+  // Hilangkan pesan error jika nama sudah diisi.
+  if (name.length > 0) {
+    nameError.classList.remove("show");
+  }
+
+});
+
+
+// ================================
+// 10. TUTUP POPUP
+// ================================
+
+closeModal.addEventListener("click", function() {
+
+  customerModal.hidden = true;
+
+});
+
+// Tutup popup jika customer mengklik area luar popup.
+customerModal.addEventListener("click", function(event) {
+
+  if (event.target === customerModal) {
+    customerModal.hidden = true;
+  }
+
+});
+
+
+// ================================
+// 11. KIRIM PESANAN KE WHATSAPP
+// ================================
+
+customerForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  // Mengambil nama customer.
+  const name = customerName.value.trim();
+
+  // Validasi nama wajib diisi.
+  if (name.length === 0) {
+
+    nameError.classList.add("show");
+    customerName.focus();
+
+    return;
+  }
+
+  // Mengambil ringkasan keranjang.
+  const summary = getCartSummary();
+
+  if (summary.entries.length === 0) {
+    alert("Keranjang masih kosong.");
+    customerModal.hidden = true;
+    return;
+  }
+
+  // Membuat daftar produk yang dipesan.
   const orderLines = summary.entries.map(([productId, quantity]) => {
+
     const product = products.find(item => item.id === productId);
+
     return `${quantity} Porsi ${product.name} = ${formatRupiah(quantity * PRICE_PER_PORTION)}`;
+
   });
 
+  // Membuat format pesan WhatsApp.
   const message = [
+
     "Halo, saya ingin memesan:",
     "",
+    `Nama Customer: ${name}`,
+    "",
+    "Daftar Pesanan:",
     ...orderLines,
     "",
-    `Total: ${formatRupiah(summary.total)}`,
+    `Total Porsi: ${summary.quantity} porsi`,
+    `Total Pembayaran: ${formatRupiah(summary.total)}`,
     "",
     "Terima kasih."
+
   ].join("\n");
 
-  // Mengubah pesan menjadi format URL agar aman dikirim ke WhatsApp.
-  const whatsappURL = `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  // Membuat URL WhatsApp.
+  const whatsappURL =
+    `https://wa.me/${SELLER_WHATSAPP}?text=${encodeURIComponent(message)}`;
 
-  // Membuka WhatsApp. Pembeli tetap perlu menekan tombol Kirim.
-  window.open(whatsappURL, "_blank", "noopener,noreferrer");
-}
+  // Tutup popup.
+  customerModal.hidden = true;
 
-checkoutButton.addEventListener("click", checkoutWhatsApp);
+  // Arahkan customer ke WhatsApp penjual.
+  window.open(whatsappURL, "_blank");
+
+});
+
 
 // ================================
 // 9. MENJALANKAN WEBSITE

@@ -75,6 +75,68 @@
     </section>
   </main>
 
+
+<!-- POPUP NAMA CUSTOMER -->
+<div class="customer-modal" id="customer-modal" hidden>
+
+  <div class="customer-modal-content">
+
+    <button
+      type="button"
+      class="close-modal"
+      id="close-modal"
+      aria-label="Tutup popup">
+      &times;
+    </button>
+
+    <div class="customer-modal-icon">👋</div>
+
+    <h2>Siapa Nama Anda?</h2>
+
+    <p class="customer-modal-description">
+      Silakan masukkan nama Anda terlebih dahulu
+      sebelum mengirim pesanan kepada penjual.
+    </p>
+
+    <form id="customer-form">
+
+      <label for="customer-name">
+        Nama Customer <span>*</span>
+      </label>
+
+      <input
+        type="text"
+        id="customer-name"
+        placeholder="Masukkan nama Anda..."
+        maxlength="60"
+        autocomplete="name"
+        required>
+
+      <p class="name-error" id="name-error">
+        Nama wajib diisi untuk melanjutkan pesanan.
+      </p>
+
+      <button
+        type="submit"
+        class="send-order-button"
+        id="send-order-button"
+        disabled>
+        Kirim ke Penjual →
+      </button>
+
+    </form>
+
+    <p class="customer-modal-note">
+      Pastikan nama Anda sudah benar sebelum melanjutkan
+      ke WhatsApp penjual.
+    </p>
+
+  </div>
+
+</div>
+<!-- AKHIR POPUP NAMA CUSTOMER -->
+
+
   <!-- LOKASI UMKM -->
 <section class="location-section" id="lokasi">
 
