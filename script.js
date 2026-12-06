@@ -62,6 +62,7 @@ function renderMenu() {
 // 4. MENAMBAHKAN PRODUK KE KERANJANG
 // ================================
 
+
 function addToCart(productId) {
 
   // Memeriksa apakah produk sudah ada di keranjang
@@ -82,6 +83,7 @@ function addToCart(productId) {
   });
 
 }
+
 
 
 // Event delegation: mendeteksi tombol tambah pada kartu menu.
