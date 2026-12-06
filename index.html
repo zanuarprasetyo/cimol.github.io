@@ -137,5 +137,73 @@
   </footer>
 
   <script src="script.js"></script>
+
+
+<!-- POPUP NAMA CUSTOMER -->
+<div id="customer-modal" class="customer-modal" hidden>
+
+  <div class="customer-modal-content">
+
+    <!-- Tombol Tutup -->
+    <button
+      type="button"
+      class="close-modal"
+      onclick="closeCustomerPopup()"
+      aria-label="Tutup popup">
+      &times;
+    </button>
+
+    <!-- Icon -->
+    <div class="customer-modal-icon">
+      👋
+    </div>
+
+    <!-- Judul -->
+    <h2>Siapa Nama Anda?</h2>
+
+    <p class="customer-modal-description">
+      Sebelum melanjutkan pesanan, silakan
+      masukkan nama Anda terlebih dahulu.
+    </p>
+
+    <!-- Form Nama Customer -->
+    <form id="customer-form">
+
+      <label for="customer-name">
+        Nama Customer <span>*</span>
+      </label>
+
+      <input
+        type="text"
+        id="customer-name"
+        name="customer-name"
+        placeholder="Masukkan nama Anda..."
+        autocomplete="name"
+        required
+      >
+
+      <small id="name-error" class="name-error">
+        Nama wajib diisi sebelum mengirim pesanan.
+      </small>
+
+      <!-- Tombol Kirim -->
+      <button
+        type="submit"
+        id="send-order-button"
+        class="send-order-button"
+        disabled>
+        Kirim ke Penjual
+      </button>
+
+    </form>
+
+    <p class="customer-modal-note">
+      Terima kasih sudah memesan di Cimol Gaul Mbak Mila ❤️
+    </p>
+
+  </div>
+
+</div>
+
 </body>
 </html>
