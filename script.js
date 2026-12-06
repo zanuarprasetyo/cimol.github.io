@@ -12,7 +12,7 @@ const SELLER_WHATSAPP = "6285236752423";
 // Daftar menu. Nama file gambar disimpan di folder assets.
 const products = [
   { id: "cimol", name: "Cimol", image: "assets/cimol.jpg" },
-{ id: "cireng", name: "Cireng Ayam Suwir", image: "assets/cirengayamsuwir.png" },
+  { id: "cireng", name: "Cireng Ayam Suwir", image: "assets/cirengayamsuwir.png" },
   { id: "tahu", name: "Tahu Kres", image: "assets/tahu-kres.jpg" },
   { id: "cibay", name: "Cibay", image: "assets/cibay.jpg" },
   { id: "makaroni", name: "Makaroni Gaul", image: "assets/makaroni.jpg" }
@@ -229,3 +229,33 @@ checkoutButton.addEventListener("click", checkoutWhatsApp);
 document.getElementById("year").textContent = new Date().getFullYear();
 renderMenu();
 renderCart();
+
+// untuk foto yang tidak muncul
+
+function renderMenu() {
+  menuGrid.innerHTML = products.map(product => `
+    <article class="menu-card">
+      <img
+        src="${product.image}"
+        alt="${product.name}"
+        onerror="console.error('Gambar gagal dimuat:', this.src); this.alt='Gambar ${product.name} tidak ditemukan';"
+      >
+
+      <div class="menu-card-body">
+        <h3>${product.name}</h3>
+
+        <p class="price">
+          ${formatRupiah(PRICE_PER_PORTION)} / porsi
+        </p>
+
+        <button
+          class="add-button"
+          type="button"
+          data-add="${product.id}">
+          + Tambah ke Keranjang
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
